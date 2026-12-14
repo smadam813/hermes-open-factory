@@ -115,5 +115,5 @@ The full list is in hermes-rig's `CLAUDE.md`. The ones a change most often trips
 
 ## Licence
 
-No licence has been chosen for this repository. The JSON Schemas in `schemas/` are MIT, per the
-Open Factory Spec repository.
+MIT; see `LICENSE`. The JSON Schemas in `schemas/` keep their own MIT licence, from the Open
+Factory Spec repository (`schemas/SOURCE.md`).
