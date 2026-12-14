@@ -12,11 +12,10 @@ Version 0.5.1, built for Hermes Agent v1.0.3.
 
 This repository is the plugin alone. It is developed, tested and run inside
 [hermes-rig](https://github.com/smadam813/hermes-rig), which includes it as a git submodule at
-`plugin/open-factory`. Everything around the plugin lives there:
+`plugin/open-factory`. The **developer guide** (architecture, conventions and how to change the
+plugin) is `CLAUDE.md` here. Everything around the plugin lives in hermes-rig:
 
 - the **user guide** for every `hermes factory` command (hermes-rig's `README.md`);
-- the **developer guide**: architecture, conventions and how to change the plugin (hermes-rig's
-  `CLAUDE.md`);
 - the **designs** the code refers to (`docs/superpowers/specs/`), and what Hermes v1.0.3 was
   actually seen to do (`docs/rig-findings.md`);
 - the example factories, the base template for generated factories, the end-to-end scripts, and
@@ -104,14 +103,14 @@ Inside the hermes-rig container, where `/factories` is mounted, they also run fr
 
 ## Conventions
 
-The full list is in hermes-rig's `CLAUDE.md`. The ones a change most often trips over:
+The full list is in `CLAUDE.md`. The ones a change most often trips over:
 
 - Every module imports both ways (`from .x import y`, and plain `from x import y` for the tests).
 - Only `board.py` runs `hermes`, only `repos.py` runs `git`, only `github.py` runs `gh`.
 - Store first, board second: commit to the run store, then tell the board, and keep that order safe
   to repeat.
-- The version lives in `cli.py`, `plugin.yaml` and hermes-rig's `rig/checks/05-cron-script.sh`;
-  change all three together.
+- The version lives in `cli.py`, `plugin.yaml`, the top of this file and hermes-rig's
+  `rig/checks/05-cron-script.sh`; change them together.
 
 ## Licence
 
